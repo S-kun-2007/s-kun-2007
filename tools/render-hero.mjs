@@ -33,10 +33,10 @@ const photoUrl = photo
   ? `data:image/${photo.endsWith('.png') ? 'png' : 'jpeg'};base64,${readFileSync(photo).toString('base64')}`
   : null
 
-// Crop in source pixels: from the hair to the race bib, so "MIDUDEV TECH RUN" stays readable.
+// Crop in source pixels: both people, from the hair down to the race bibs.
 const SOURCE = { width: 1204, height: 1600 }
-const CROP = { x: 650, y: 185, w: 330, h: 430 }
-const FRAME = { w: 227, h: 296 }
+const CROP = { x: 300, y: 190, w: 700, h: 550 }
+const FRAME = { w: 360, h: 283 }
 const SCALE = FRAME.h / CROP.h
 
 const THEMES = {
