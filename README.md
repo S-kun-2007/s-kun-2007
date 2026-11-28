@@ -5,8 +5,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png?v=2">
-    <img src="assets/hero-light.png?v=2" width="100%" alt="Santiago Torregroza. Web developer. Fast, accessible sites and the systems behind them.">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark-v2.png">
+    <img src="assets/hero-light-v2.png" width="100%" alt="Santiago Torregroza. Web developer. Fast, accessible sites and the systems behind them.">
   </picture>
 </p>
 

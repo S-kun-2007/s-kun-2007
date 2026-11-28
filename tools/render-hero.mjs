@@ -1,5 +1,5 @@
 /*
- * Draws the README hero (assets/hero-dark.png and assets/hero-light.png) with headless Chrome.
+ * Draws the README hero (assets/hero-dark-vN.png and assets/hero-light-vN.png) with headless Chrome.
  * The fonts are loaded from tools/fonts, so the PNG looks the same on every machine.
  *
  *   node tools/render-hero.mjs
@@ -16,6 +16,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const BUILD = join(ROOT, 'tools', '.build')
 const WIDTH = 936
 const HEIGHT = 340
+// Bump this when the picture changes: a new file name skips the GitHub image cache.
+const VERSION = 2
 
 const CHROME = [
   process.env.CHROME_PATH,
@@ -92,10 +94,10 @@ for (const [name, theme] of Object.entries(THEMES)) {
       '--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
       '--default-background-color=00000000', '--virtual-time-budget=6000',
       '--force-device-scale-factor=2', `--window-size=${WIDTH},${HEIGHT}`,
-      `--screenshot=${join(ROOT, 'assets', `hero-${name}.png`)}`,
+      `--screenshot=${join(ROOT, 'assets', `hero-${name}-v${VERSION}.png`)}`,
       pathToFileURL(file).href,
     ],
     { stdio: 'ignore' },
   )
-  console.log(`assets/hero-${name}.png`)
+  console.log(`assets/hero-${name}-v${VERSION}.png`)
 }
